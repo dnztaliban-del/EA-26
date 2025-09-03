@@ -1,0 +1,218 @@
+{
+  "version": "1.0",
+  "name": "EA-26 Ferramenta Editável",
+  "description": "Sistema completo para gestão de projetos esportivos",
+  "author": "Sistema EA-26",
+  "created": "2025-01-03",
+  
+  "apis": {
+    "api_football": {
+      "name": "API-Football",
+      "key": "0d41f4f585dd1ef5c8c88ff40e8101f2",
+      "base_url": "https://v3.football.api-sports.io",
+      "description": "API principal para dados de futebol"
+    },
+    "sportmonks": {
+      "name": "Sportmonks API",
+      "key": "9C1Aw3dXY9EYAicXlc1HNmrBepzwHjnVf8XxUNoI34vrjLBTSTIi8jMkBnZi",
+      "base_url": "https://api.sportmonks.com/v3",
+      "description": "API para estatísticas detalhadas"
+    },
+    "api_futebol": {
+      "name": "API Futebol Brasil",
+      "key": "live_6ba894fa6f1c2cb908fe4ae641ce49",
+      "base_url": "https://api.api-futebol.com.br/v1",
+      "description": "API para campeonatos brasileiros"
+    }
+  },
+  
+  "default_fields": {
+    "project": [
+      "projectName",
+      "description", 
+      "category",
+      "priority",
+      "startDate",
+      "endDate",
+      "responsible",
+      "status",
+      "budget",
+      "tags",
+      "notes"
+    ],
+    "player": [
+      "playerName",
+      "position",
+      "age",
+      "nationality", 
+      "currentClub",
+      "marketValue",
+      "goals",
+      "assists",
+      "yellowCards",
+      "redCards",
+      "minutesPlayed",
+      "rating"
+    ],
+    "manager": [
+      "managerName",
+      "role",
+      "experience",
+      "specialization",
+      "previousClubs",
+      "titles",
+      "managementStyle",
+      "contact"
+    ],
+    "scoring": [
+      "criteriaName",
+      "weight",
+      "minScore",
+      "maxScore",
+      "formula",
+      "evaluationPeriod",
+      "target"
+    ]
+  },
+  
+  "field_types": [
+    "text",
+    "textarea", 
+    "number",
+    "date",
+    "select",
+    "checkbox",
+    "email",
+    "url",
+    "tel",
+    "range"
+  ],
+  
+  "categories": [
+    "desenvolvimento",
+    "design", 
+    "marketing",
+    "vendas",
+    "suporte",
+    "futebol",
+    "gestao",
+    "analise",
+    "outros"
+  ],
+  
+  "priorities": [
+    "baixa",
+    "media", 
+    "alta",
+    "critica"
+  ],
+  
+  "statuses": [
+    "planejamento",
+    "em-andamento",
+    "pausado", 
+    "concluido",
+    "cancelado"
+  ],
+  
+  "positions": [
+    "Goleiro",
+    "Zagueiro",
+    "Lateral Direito",
+    "Lateral Esquerdo", 
+    "Volante",
+    "Meio-campo",
+    "Meia Atacante",
+    "Ponta Direita",
+    "Ponta Esquerda",
+    "Centroavante"
+  ],
+  
+  "management_roles": [
+    "Técnico",
+    "Auxiliar Técnico",
+    "Preparador Físico",
+    "Analista",
+    "Coordenador",
+    "Diretor Técnico",
+    "Gerente",
+    "Scout"
+  ],
+  
+  "scoring_criteria": [
+    {
+      "name": "Desempenho Técnico",
+      "weight": 30,
+      "subcriteria": ["Passes", "Dribles", "Finalizações", "Desarmes"]
+    },
+    {
+      "name": "Desempenho Físico", 
+      "weight": 25,
+      "subcriteria": ["Velocidade", "Resistência", "Força", "Agilidade"]
+    },
+    {
+      "name": "Desempenho Tático",
+      "weight": 25, 
+      "subcriteria": ["Posicionamento", "Marcação", "Cobertura", "Antecipação"]
+    },
+    {
+      "name": "Desempenho Mental",
+      "weight": 20,
+      "subcriteria": ["Concentração", "Liderança", "Decisão", "Pressão"]
+    }
+  ],
+  
+  "export_formats": [
+    "json",
+    "csv", 
+    "txt",
+    "xml"
+  ],
+  
+  "auto_save_interval": 30000,
+  "max_dynamic_fields": 50,
+  "max_file_size": "10MB",
+  
+  "ui_settings": {
+    "theme": "default",
+    "language": "pt-BR",
+    "date_format": "DD/MM/YYYY",
+    "currency": "BRL",
+    "timezone": "America/Sao_Paulo"
+  },
+  
+  "validation_rules": {
+    "required_fields": ["projectName"],
+    "min_lengths": {
+      "projectName": 3,
+      "description": 10
+    },
+    "max_lengths": {
+      "projectName": 100,
+      "description": 1000,
+      "notes": 2000
+    },
+    "number_ranges": {
+      "budget": {"min": 0, "max": 999999999},
+      "rating": {"min": 1, "max": 10},
+      "age": {"min": 16, "max": 50}
+    }
+  },
+  
+  "integrations": {
+    "github": {
+      "enabled": true,
+      "repository": "EA-26",
+      "branch": "main"
+    },
+    "database": {
+      "enabled": false,
+      "type": "localStorage"
+    },
+    "cloud_sync": {
+      "enabled": false,
+      "provider": "none"
+    }
+  }
+}
+

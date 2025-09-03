@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA 26 - Ferramenta Editável</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-edit"></i> EA 26 - Ferramenta Editável</h1>
+            <p>Sistema para inserção e edição de informações</p>
+        </header>
+
+        <div class="toolbar">
+            <button id="saveBtn" class="btn btn-primary">
+                <i class="fas fa-save"></i> Salvar
+            </button>
+            <button id="loadBtn" class="btn btn-secondary">
+                <i class="fas fa-upload"></i> Carregar
+            </button>
+            <button id="exportBtn" class="btn btn-success">
+                <i class="fas fa-download"></i> Exportar
+            </button>
+            <button id="clearBtn" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Limpar
+            </button>
+            <button id="addFieldBtn" class="btn btn-info">
+                <i class="fas fa-plus"></i> Adicionar Campo
+            </button>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Informações Principais</h2>
+                <div class="form-group">
+                    <label for="projectName">Nome do Projeto:</label>
+                    <input type="text" id="projectName" class="form-control" placeholder="Digite o nome do projeto">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descrição:</label>
+                    <textarea id="description" class="form-control" rows="4" placeholder="Digite a descrição do projeto"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Categoria:</label>
+                    <select id="category" class="form-control">
+                        <option value="">Selecione uma categoria</option>
+                        <option value="desenvolvimento">Desenvolvimento</option>
+                        <option value="design">Design</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="vendas">Vendas</option>
+                        <option value="suporte">Suporte</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Prioridade:</label>
+                    <select id="priority" class="form-control">
+                        <option value="baixa">Baixa</option>
+                        <option value="media">Média</option>
+                        <option value="alta">Alta</option>
+                        <option value="critica">Crítica</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="startDate">Data de Início:</label>
+                    <input type="date" id="startDate" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">Data de Término:</label>
+                    <input type="date" id="endDate" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="responsible">Responsável:</label>
+                    <input type="text" id="responsible" class="form-control" placeholder="Nome do responsável">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status:</label>
+                    <select id="status" class="form-control">
+                        <option value="planejamento">Planejamento</option>
+                        <option value="em-andamento">Em Andamento</option>
+                        <option value="pausado">Pausado</option>
+                        <option value="concluido">Concluído</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Orçamento:</label>
+                    <input type="number" id="budget" class="form-control" step="0.01" placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags (separadas por vírgula):</label>
+                    <input type="text" id="tags" class="form-control" placeholder="tag1, tag2, tag3">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Observações:</label>
+                    <textarea id="notes" class="form-control" rows="6" placeholder="Observações adicionais sobre o projeto"></textarea>
+                </div>
+            </div>
+
+            <div class="dynamic-fields" id="dynamicFields">
+                <h2>Campos Personalizados</h2>
+                <p class="help-text">Use o botão "Adicionar Campo" para criar campos personalizados</p>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h2>Visualização dos Dados</h2>
+            <div id="dataPreview" class="preview-content">
+                <p>Os dados inseridos aparecerão aqui em tempo real</p>
+            </div>
+        </div>
+
+        <div class="export-options" style="display: none;" id="exportOptions">
+            <h3>Opções de Exportação</h3>
+            <button id="exportJsonBtn" class="btn btn-outline">
+                <i class="fas fa-file-code"></i> Exportar JSON
+            </button>
+            <button id="exportCsvBtn" class="btn btn-outline">
+                <i class="fas fa-file-csv"></i> Exportar CSV
+            </button>
+            <button id="exportTxtBtn" class="btn btn-outline">
+                <i class="fas fa-file-alt"></i> Exportar TXT
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="addFieldModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Campo Personalizado</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="fieldName">Nome do Campo:</label>
+                    <input type="text" id="fieldName" class="form-control" placeholder="Nome do campo">
+                </div>
+                <div class="form-group">
+                    <label for="fieldType">Tipo do Campo:</label>
+                    <select id="fieldType" class="form-control">
+                        <option value="text">Texto</option>
+                        <option value="textarea">Área de Texto</option>
+                        <option value="number">Número</option>
+                        <option value="date">Data</option>
+                        <option value="select">Lista de Seleção</option>
+                        <option value="checkbox">Checkbox</option>
+                        <option value="email">Email</option>
+                        <option value="url">URL</option>
+                    </select>
+                </div>
+                <div class="form-group" id="selectOptionsGroup" style="display: none;">
+                    <label for="selectOptions">Opções (separadas por vírgula):</label>
+                    <input type="text" id="selectOptions" class="form-control" placeholder="opção1, opção2, opção3">
+                </div>
+                <div class="form-group">
+                    <label for="fieldPlaceholder">Placeholder:</label>
+                    <input type="text" id="fieldPlaceholder" class="form-control" placeholder="Texto de exemplo">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="addFieldConfirm" class="btn btn-primary">Adicionar Campo</button>
+                <button id="cancelAddField" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" style="display: none;">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
